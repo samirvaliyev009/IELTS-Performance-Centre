@@ -1,0 +1,143 @@
+@import "tailwindcss";
+@import "@fontsource-variable/source-sans-3/wght.css";
+@import "@fontsource-variable/source-sans-3/wght-italic.css";
+@import "@fontsource-variable/source-serif-4/opsz.css";
+@import "@fontsource-variable/source-serif-4/opsz-italic.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --raised: #ffffff;
+  --sunken: #eef0f3;
+  --ink: #17202b;
+  --muted: #566170;
+  --faint: #6d7887;
+  --line: #e0e4e9;
+  --line-strong: #c6ccd5;
+  --accent: #14406b;
+  --accent-ink: #ffffff;
+  --accent-soft: #e6edf5;
+  --accent-text: #14406b;
+  --good: #0a7a20;
+  --good-soft: #e5f4e8;
+  --warn: #8a5a00;
+  --warn-soft: #fdf1d8;
+  --bad: #b3261e;
+  --bad-soft: #fbe9e8;
+  --mark: #ffe9a8;
+  --mark-advanced: #d5e8d8;
+  --s1: #257de0;
+  --s2: #f47230;
+  --s3: #00b894;
+  --s4: #f2a600;
+  --s5: #ee7fac;
+  --s6: #008a17;
+  --s7: #6a4ce2;
+  --s8: #ec4647;
+  --grid: #e6e9ed;
+}
+
+.dark {
+  color-scheme: dark;
+  --bg: #101418;
+  --surface: #181c21;
+  --raised: #20252b;
+  --sunken: #242a31;
+  --ink: #e8ebef;
+  --muted: #a6afbb;
+  --faint: #8d97a4;
+  --line: #2b323a;
+  --line-strong: #434c57;
+  --accent: #8dbbe9;
+  --accent-ink: #0d1c2b;
+  --accent-soft: #1f2f40;
+  --accent-text: #a9cdf1;
+  --good: #63cf79;
+  --good-soft: #16301c;
+  --warn: #f0bd55;
+  --warn-soft: #352a12;
+  --bad: #f58d86;
+  --bad-soft: #3b1d1c;
+  --mark: #5e4c12;
+  --mark-advanced: #20452a;
+  --s1: #338ced;
+  --s2: #e76624;
+  --s3: #00a888;
+  --s4: #d28e05;
+  --s5: #e24d8b;
+  --s6: #0aac23;
+  --s7: #9887ef;
+  --s8: #eb6263;
+  --grid: #2a3037;
+}
+
+@theme inline {
+  --font-sans: "Source Sans 3 Variable", "Segoe UI", system-ui, sans-serif;
+  --font-serif: "Source Serif 4 Variable", Georgia, serif;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-sunken: var(--sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-mark: var(--mark);
+  --color-mark-advanced: var(--mark-advanced);
+  --color-speaking: var(--s1);
+  --color-writing: var(--s2);
+  --color-listening: var(--s3);
+  --color-reading: var(--s4);
+  --radius-card: 0.75rem;
+}
+
+@layer base {
+  * { border-color: var(--line); }
+  html { font-size: 16px; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+  button { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 2px; }
+  ::selection { background: color-mix(in srgb, var(--s1) 28%, transparent); }
+  .tnum { font-variant-numeric: tabular-nums; }
+}
+
+@layer utilities {
+  .prose-exam { font-family: var(--font-serif); font-size: 1.0625rem; line-height: 1.7; }
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(6px); } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes pulse-ring { 50% { opacity: 0.35; } }
+.anim-rise { animation: rise 0.18s ease-out; }
+.anim-appear { animation: appear 0.15s ease-out; }
+.anim-rec { animation: pulse-ring 1.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+
+/* Reports on paper: only the content, always in light colours. */
+@media print {
+  @page { margin: 14mm; }
+  html { font-size: 12px; }
+  body { background: #fff; }
+  header.sticky, aside, button, [data-sonner-toaster] { display: none !important; }
+  #main { padding: 0; max-width: none; }
+  li, tr, h2, h3 { break-inside: avoid; }
+  h2, h3 { break-after: avoid; }
+}

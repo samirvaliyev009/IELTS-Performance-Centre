@@ -1,0 +1,4 @@
+# Optional offline speech recognition, installed by install-offline-transcription.bat.
+# faster-whisper 1.2.1 cannot read recordings with PyAV 17 or newer.
+faster-whisper==1.2.1
+av==16.1.0
